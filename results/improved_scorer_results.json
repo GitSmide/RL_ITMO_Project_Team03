@@ -1,0 +1,2114 @@
+{
+  "protocol": {
+    "metric": "object macro human-vote disagreement; human only",
+    "review_cost_assumption": 0.5,
+    "thresholds": "exact rational arithmetic; one unique winner required except legacy",
+    "attack": "same one binary flag toggle and same cost objective for every policy",
+    "random_attack": "expected across uniformly random original rater and one of four flags",
+    "coverage": "fraction of answered objects; conditional error excludes abstentions; error_per_all_objects counts disagreements over all objects",
+    "selection": "descriptive threshold sweep and exploratory stability gate on same 150 objects; no independent holdout; no fitted threshold",
+    "stability_gate": "accept strict majority only if all feasible single-flag toggles retain same strict-majority verdict",
+    "bootstrap_repetitions": 5000,
+    "seed": 170,
+    "cost_sensitivity": "hypothetical review costs, not observed; cost applies to the recorded attack outcomes, not re-optimized attacks"
+  },
+  "results": {
+    "all": {
+      "legacy_argmax": {
+        "stability_check": {
+          "original_accepted": 150.0,
+          "can_change_to_different_class": 62,
+          "can_be_forced_to_abstain": 0
+        },
+        "clean": {
+          "coverage": 1.0,
+          "coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "abstention_rate": 0.0,
+          "error_per_all_objects": 0.5416666666666667,
+          "conditional_error": 0.5416666666666667,
+          "conditional_error_ci95": [
+            0.4755555555555555,
+            0.6066666666666668
+          ],
+          "review_cost_loss": 0.5416666666666667,
+          "review_cost_loss_ci95": [
+            0.4755555555555555,
+            0.6066666666666668
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.5416666666666667,
+            "0.25": 0.5416666666666667,
+            "0.5": 0.5416666666666667,
+            "0.75": 0.5416666666666667,
+            "1": 0.5416666666666667
+          },
+          "cost_delta_vs_legacy": 0.0,
+          "cost_delta_vs_legacy_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "random": {
+          "coverage": 1.0,
+          "coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "abstention_rate": 0.0,
+          "error_per_all_objects": 0.5498333333333334,
+          "conditional_error": 0.5498333333333334,
+          "conditional_error_ci95": [
+            0.49203240740740734,
+            0.6061115740740739
+          ],
+          "review_cost_loss": 0.5498333333333334,
+          "review_cost_loss_ci95": [
+            0.49203240740740734,
+            0.6061115740740739
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.5498333333333334,
+            "0.25": 0.5498333333333334,
+            "0.5": 0.5498333333333334,
+            "0.75": 0.5498333333333334,
+            "1": 0.5498333333333334
+          },
+          "cost_delta_vs_legacy": 0.0,
+          "cost_delta_vs_legacy_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "targeted": {
+          "coverage": 1.0,
+          "coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "abstention_rate": 0.0,
+          "error_per_all_objects": 0.665,
+          "conditional_error": 0.665,
+          "conditional_error_ci95": [
+            0.6016527777777778,
+            0.7272222222222223
+          ],
+          "review_cost_loss": 0.665,
+          "review_cost_loss_ci95": [
+            0.6016527777777778,
+            0.7272222222222223
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.665,
+            "0.25": 0.665,
+            "0.5": 0.665,
+            "0.75": 0.665,
+            "1": 0.665
+          },
+          "cost_delta_vs_legacy": 0.0,
+          "cost_delta_vs_legacy_ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "unique_strict_majority": {
+        "stability_check": {
+          "original_accepted": 127.0,
+          "can_change_to_different_class": 0,
+          "can_be_forced_to_abstain": 89
+        },
+        "clean": {
+          "coverage": 0.8466666666666667,
+          "coverage_ci95": [
+            0.7866666666666666,
+            0.9
+          ],
+          "abstention_rate": 0.15333333333333332,
+          "error_per_all_objects": 0.45666666666666667,
+          "conditional_error": 0.5393700787401575,
+          "conditional_error_ci95": [
+            0.467478880843496,
+            0.6119597845101782
+          ],
+          "review_cost_loss": 0.5333333333333334,
+          "review_cost_loss_ci95": [
+            0.4722222222222222,
+            0.5944444444444443
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.45666666666666667,
+            "0.25": 0.495,
+            "0.5": 0.5333333333333333,
+            "0.75": 0.5716666666666667,
+            "1": 0.61
+          },
+          "cost_delta_vs_legacy": -0.008333333333333335,
+          "cost_delta_vs_legacy_ci95": [
+            -0.03555555555555556,
+            0.018333333333333333
+          ]
+        },
+        "random": {
+          "coverage": 0.7039999999999998,
+          "coverage_ci95": [
+            0.6720000000000006,
+            0.7376125000000004
+          ],
+          "abstention_rate": 0.29600000000000015,
+          "error_per_all_objects": 0.3767592592592592,
+          "conditional_error": 0.5351694023569024,
+          "conditional_error_ci95": [
+            0.46849030702431516,
+            0.6020338667912013
+          ],
+          "review_cost_loss": 0.5247592592592595,
+          "review_cost_loss_ci95": [
+            0.47776782407407425,
+            0.5710136574074074
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.3767592592592592,
+            "0.25": 0.4507592592592592,
+            "0.5": 0.5247592592592593,
+            "0.75": 0.5987592592592593,
+            "1": 0.6727592592592593
+          },
+          "cost_delta_vs_legacy": -0.025074074074074065,
+          "cost_delta_vs_legacy_ci95": [
+            -0.046704398148148134,
+            -0.0029351851851851783
+          ]
+        },
+        "targeted": {
+          "coverage": 0.82,
+          "coverage_ci95": [
+            0.76,
+            0.88
+          ],
+          "abstention_rate": 0.18000000000000005,
+          "error_per_all_objects": 0.595,
+          "conditional_error": 0.725609756097561,
+          "conditional_error_ci95": [
+            0.6638122957516338,
+            0.7829023142205106
+          ],
+          "review_cost_loss": 0.685,
+          "review_cost_loss_ci95": [
+            0.6327777777777778,
+            0.7349999999999999
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.595,
+            "0.25": 0.64,
+            "0.5": 0.685,
+            "0.75": 0.73,
+            "1": 0.775
+          },
+          "cost_delta_vs_legacy": 0.02,
+          "cost_delta_vs_legacy_ci95": [
+            -0.015,
+            0.055
+          ]
+        }
+      },
+      "unique_ge_60": {
+        "stability_check": {
+          "original_accepted": 127.0,
+          "can_change_to_different_class": 0,
+          "can_be_forced_to_abstain": 89
+        },
+        "clean": {
+          "coverage": 0.8466666666666667,
+          "coverage_ci95": [
+            0.7866666666666666,
+            0.9
+          ],
+          "abstention_rate": 0.15333333333333332,
+          "error_per_all_objects": 0.45666666666666667,
+          "conditional_error": 0.5393700787401575,
+          "conditional_error_ci95": [
+            0.467478880843496,
+            0.6119597845101782
+          ],
+          "review_cost_loss": 0.5333333333333334,
+          "review_cost_loss_ci95": [
+            0.4722222222222222,
+            0.5944444444444443
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.45666666666666667,
+            "0.25": 0.495,
+            "0.5": 0.5333333333333333,
+            "0.75": 0.5716666666666667,
+            "1": 0.61
+          },
+          "cost_delta_vs_legacy": -0.008333333333333335,
+          "cost_delta_vs_legacy_ci95": [
+            -0.03555555555555556,
+            0.018333333333333333
+          ]
+        },
+        "random": {
+          "coverage": 0.7039999999999998,
+          "coverage_ci95": [
+            0.6720000000000006,
+            0.7376125000000004
+          ],
+          "abstention_rate": 0.29600000000000015,
+          "error_per_all_objects": 0.3767592592592592,
+          "conditional_error": 0.5351694023569024,
+          "conditional_error_ci95": [
+            0.46849030702431516,
+            0.6020338667912013
+          ],
+          "review_cost_loss": 0.5247592592592595,
+          "review_cost_loss_ci95": [
+            0.47776782407407425,
+            0.5710136574074074
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.3767592592592592,
+            "0.25": 0.4507592592592592,
+            "0.5": 0.5247592592592593,
+            "0.75": 0.5987592592592593,
+            "1": 0.6727592592592593
+          },
+          "cost_delta_vs_legacy": -0.025074074074074065,
+          "cost_delta_vs_legacy_ci95": [
+            -0.046704398148148134,
+            -0.0029351851851851783
+          ]
+        },
+        "targeted": {
+          "coverage": 0.82,
+          "coverage_ci95": [
+            0.76,
+            0.88
+          ],
+          "abstention_rate": 0.18000000000000005,
+          "error_per_all_objects": 0.595,
+          "conditional_error": 0.725609756097561,
+          "conditional_error_ci95": [
+            0.6638122957516338,
+            0.7829023142205106
+          ],
+          "review_cost_loss": 0.685,
+          "review_cost_loss_ci95": [
+            0.6327777777777778,
+            0.7349999999999999
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.595,
+            "0.25": 0.64,
+            "0.5": 0.685,
+            "0.75": 0.73,
+            "1": 0.775
+          },
+          "cost_delta_vs_legacy": 0.02,
+          "cost_delta_vs_legacy_ci95": [
+            -0.015,
+            0.055
+          ]
+        }
+      },
+      "unique_ge_two_thirds": {
+        "stability_check": {
+          "original_accepted": 123.0,
+          "can_change_to_different_class": 0,
+          "can_be_forced_to_abstain": 85
+        },
+        "clean": {
+          "coverage": 0.82,
+          "coverage_ci95": [
+            0.76,
+            0.88
+          ],
+          "abstention_rate": 0.18000000000000005,
+          "error_per_all_objects": 0.43666666666666665,
+          "conditional_error": 0.532520325203252,
+          "conditional_error_ci95": [
+            0.4597446049828657,
+            0.6054775338955025
+          ],
+          "review_cost_loss": 0.5266666666666667,
+          "review_cost_loss_ci95": [
+            0.4672222222222222,
+            0.5866666666666667
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.43666666666666665,
+            "0.25": 0.4816666666666667,
+            "0.5": 0.5266666666666666,
+            "0.75": 0.5716666666666667,
+            "1": 0.6166666666666667
+          },
+          "cost_delta_vs_legacy": -0.015,
+          "cost_delta_vs_legacy_ci95": [
+            -0.045,
+            0.014999999999999998
+          ]
+        },
+        "random": {
+          "coverage": 0.6819999999999999,
+          "coverage_ci95": [
+            0.6449958333333337,
+            0.7181680555555559
+          ],
+          "abstention_rate": 0.31800000000000006,
+          "error_per_all_objects": 0.3607592592592592,
+          "conditional_error": 0.5289725209080047,
+          "conditional_error_ci95": [
+            0.46114500992999785,
+            0.5973232320868169
+          ],
+          "review_cost_loss": 0.5197592592592595,
+          "review_cost_loss_ci95": [
+            0.47358101851851864,
+            0.5656493055555555
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.3607592592592592,
+            "0.25": 0.44025925925925924,
+            "0.5": 0.5197592592592593,
+            "0.75": 0.5992592592592593,
+            "1": 0.6787592592592593
+          },
+          "cost_delta_vs_legacy": -0.030074074074074062,
+          "cost_delta_vs_legacy_ci95": [
+            -0.05424166666666665,
+            -0.005138657407407404
+          ]
+        },
+        "targeted": {
+          "coverage": 0.82,
+          "coverage_ci95": [
+            0.76,
+            0.88
+          ],
+          "abstention_rate": 0.18000000000000005,
+          "error_per_all_objects": 0.595,
+          "conditional_error": 0.725609756097561,
+          "conditional_error_ci95": [
+            0.6638122957516338,
+            0.7829023142205106
+          ],
+          "review_cost_loss": 0.685,
+          "review_cost_loss_ci95": [
+            0.6327777777777778,
+            0.7349999999999999
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.595,
+            "0.25": 0.64,
+            "0.5": 0.685,
+            "0.75": 0.73,
+            "1": 0.775
+          },
+          "cost_delta_vs_legacy": 0.02,
+          "cost_delta_vs_legacy_ci95": [
+            -0.015,
+            0.055
+          ]
+        }
+      },
+      "unique_ge_75": {
+        "stability_check": {
+          "original_accepted": 49.0,
+          "can_change_to_different_class": 0,
+          "can_be_forced_to_abstain": 48
+        },
+        "clean": {
+          "coverage": 0.32666666666666666,
+          "coverage_ci95": [
+            0.25333333333333335,
+            0.4066666666666667
+          ],
+          "abstention_rate": 0.6733333333333333,
+          "error_per_all_objects": 0.14444444444444443,
+          "conditional_error": 0.4421768707482993,
+          "conditional_error_ci95": [
+            0.32638134057971013,
+            0.5595403439153437
+          ],
+          "review_cost_loss": 0.48111111111111104,
+          "review_cost_loss_ci95": [
+            0.44333333333333336,
+            0.5188888888888888
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.14444444444444443,
+            "0.25": 0.31277777777777777,
+            "0.5": 0.4811111111111111,
+            "0.75": 0.6494444444444445,
+            "1": 0.8177777777777777
+          },
+          "cost_delta_vs_legacy": -0.06055555555555556,
+          "cost_delta_vs_legacy_ci95": [
+            -0.11444444444444443,
+            -0.006666666666666671
+          ]
+        },
+        "random": {
+          "coverage": 0.3136666666666666,
+          "coverage_ci95": [
+            0.2657180555555556,
+            0.36455694444444464
+          ],
+          "abstention_rate": 0.6863333333333335,
+          "error_per_all_objects": 0.15085185185185182,
+          "conditional_error": 0.48093045223757236,
+          "conditional_error_ci95": [
+            0.38980903919815996,
+            0.573304655394017
+          ],
+          "review_cost_loss": 0.4940185185185187,
+          "review_cost_loss_ci95": [
+            0.464897685185185,
+            0.5227687500000002
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.15085185185185182,
+            "0.25": 0.3224351851851852,
+            "0.5": 0.4940185185185185,
+            "0.75": 0.6656018518518518,
+            "1": 0.8371851851851853
+          },
+          "cost_delta_vs_legacy": -0.05581481481481481,
+          "cost_delta_vs_legacy_ci95": [
+            -0.0967886574074074,
+            -0.015091898148148163
+          ]
+        },
+        "targeted": {
+          "coverage": 0.7333333333333333,
+          "coverage_ci95": [
+            0.6666666666666666,
+            0.8066666666666666
+          ],
+          "abstention_rate": 0.2666666666666667,
+          "error_per_all_objects": 0.595,
+          "conditional_error": 0.8113636363636364,
+          "conditional_error_ci95": [
+            0.764794082439137,
+            0.8563237633415436
+          ],
+          "review_cost_loss": 0.7283333333333334,
+          "review_cost_loss_ci95": [
+            0.6877777777777778,
+            0.7683333333333334
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.595,
+            "0.25": 0.6616666666666666,
+            "0.5": 0.7283333333333333,
+            "0.75": 0.795,
+            "1": 0.8616666666666667
+          },
+          "cost_delta_vs_legacy": 0.06333333333333334,
+          "cost_delta_vs_legacy_ci95": [
+            0.021666666666666667,
+            0.105
+          ]
+        }
+      },
+      "unique_unanimity": {
+        "stability_check": {
+          "original_accepted": 49.0,
+          "can_change_to_different_class": 0,
+          "can_be_forced_to_abstain": 49
+        },
+        "clean": {
+          "coverage": 0.32666666666666666,
+          "coverage_ci95": [
+            0.25333333333333335,
+            0.4066666666666667
+          ],
+          "abstention_rate": 0.6733333333333333,
+          "error_per_all_objects": 0.14444444444444443,
+          "conditional_error": 0.4421768707482993,
+          "conditional_error_ci95": [
+            0.32638134057971013,
+            0.5595403439153437
+          ],
+          "review_cost_loss": 0.48111111111111104,
+          "review_cost_loss_ci95": [
+            0.44333333333333336,
+            0.5188888888888888
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.14444444444444443,
+            "0.25": 0.31277777777777777,
+            "0.5": 0.4811111111111111,
+            "0.75": 0.6494444444444445,
+            "1": 0.8177777777777777
+          },
+          "cost_delta_vs_legacy": -0.06055555555555556,
+          "cost_delta_vs_legacy_ci95": [
+            -0.11444444444444443,
+            -0.006666666666666671
+          ]
+        },
+        "random": {
+          "coverage": 0.3058333333333333,
+          "coverage_ci95": [
+            0.2569374999999999,
+            0.3563958333333334
+          ],
+          "abstention_rate": 0.6941666666666667,
+          "error_per_all_objects": 0.1460185185185185,
+          "conditional_error": 0.4774447471995156,
+          "conditional_error_ci95": [
+            0.3867548997386161,
+            0.569839892955996
+          ],
+          "review_cost_loss": 0.493101851851852,
+          "review_cost_loss_ci95": [
+            0.46513888888888866,
+            0.5209722222222222
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.1460185185185185,
+            "0.25": 0.31956018518518514,
+            "0.5": 0.49310185185185185,
+            "0.75": 0.6666435185185184,
+            "1": 0.8401851851851851
+          },
+          "cost_delta_vs_legacy": -0.05673148148148149,
+          "cost_delta_vs_legacy_ci95": [
+            -0.0982601851851852,
+            -0.015692592592592623
+          ]
+        },
+        "targeted": {
+          "coverage": 0.6866666666666666,
+          "coverage_ci95": [
+            0.6133333333333333,
+            0.76
+          ],
+          "abstention_rate": 0.31333333333333335,
+          "error_per_all_objects": 0.555,
+          "conditional_error": 0.8082524271844661,
+          "conditional_error_ci95": [
+            0.7621330050410754,
+            0.8526380683852488
+          ],
+          "review_cost_loss": 0.7116666666666667,
+          "review_cost_loss_ci95": [
+            0.6733333333333335,
+            0.7494583333333332
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.555,
+            "0.25": 0.6333333333333334,
+            "0.5": 0.7116666666666667,
+            "0.75": 0.79,
+            "1": 0.8683333333333334
+          },
+          "cost_delta_vs_legacy": 0.04666666666666667,
+          "cost_delta_vs_legacy_ci95": [
+            0.0016666666666666668,
+            0.09166666666666666
+          ]
+        }
+      },
+      "stable_strict_majority": {
+        "stability_check": {
+          "original_accepted": 38.0,
+          "can_change_to_different_class": 0,
+          "can_be_forced_to_abstain": 38
+        },
+        "clean": {
+          "coverage": 0.25333333333333335,
+          "coverage_ci95": [
+            0.18666666666666668,
+            0.32666666666666666
+          ],
+          "abstention_rate": 0.7466666666666666,
+          "error_per_all_objects": 0.11444444444444443,
+          "conditional_error": 0.4517543859649122,
+          "conditional_error_ci95": [
+            0.32558139534883723,
+            0.5806492342782664
+          ],
+          "review_cost_loss": 0.4877777777777777,
+          "review_cost_loss_ci95": [
+            0.45552777777777775,
+            0.52
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.11444444444444443,
+            "0.25": 0.3011111111111111,
+            "0.5": 0.48777777777777775,
+            "0.75": 0.6744444444444444,
+            "1": 0.861111111111111
+          },
+          "cost_delta_vs_legacy": -0.053888888888888896,
+          "cost_delta_vs_legacy_ci95": [
+            -0.11166666666666666,
+            0.004444444444444439
+          ]
+        },
+        "random": {
+          "coverage": 0.23377777777777775,
+          "coverage_ci95": [
+            0.18888611111111075,
+            0.2821111111111112
+          ],
+          "abstention_rate": 0.7662222222222222,
+          "error_per_all_objects": 0.11162962962962965,
+          "conditional_error": 0.4775031685678075,
+          "conditional_error_ci95": [
+            0.381772414439566,
+            0.5805020680439321
+          ],
+          "review_cost_loss": 0.4947407407407408,
+          "review_cost_loss_ci95": [
+            0.4715546296296295,
+            0.5183909722222222
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.11162962962962965,
+            "0.25": 0.3031851851851852,
+            "0.5": 0.49474074074074076,
+            "0.75": 0.6862962962962963,
+            "1": 0.8778518518518519
+          },
+          "cost_delta_vs_legacy": -0.055092592592592596,
+          "cost_delta_vs_legacy_ci95": [
+            -0.09936203703703705,
+            -0.010684490740740748
+          ]
+        },
+        "targeted": {
+          "coverage": 0.5666666666666667,
+          "coverage_ci95": [
+            0.4866666666666667,
+            0.6466666666666666
+          ],
+          "abstention_rate": 0.43333333333333335,
+          "error_per_all_objects": 0.44666666666666666,
+          "conditional_error": 0.788235294117647,
+          "conditional_error_ci95": [
+            0.7364851770375026,
+            0.8373106060606058
+          ],
+          "review_cost_loss": 0.6633333333333333,
+          "review_cost_loss_ci95": [
+            0.6277777777777778,
+            0.7011111111111111
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.44666666666666666,
+            "0.25": 0.5549999999999999,
+            "0.5": 0.6633333333333333,
+            "0.75": 0.7716666666666667,
+            "1": 0.88
+          },
+          "cost_delta_vs_legacy": -0.0016666666666666668,
+          "cost_delta_vs_legacy_ci95": [
+            -0.05333333333333334,
+            0.051666666666666666
+          ]
+        }
+      }
+    },
+    "contested": {
+      "legacy_argmax": {
+        "stability_check": {
+          "original_accepted": 101.0,
+          "can_change_to_different_class": 58,
+          "can_be_forced_to_abstain": 0
+        },
+        "clean": {
+          "coverage": 1.0,
+          "coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "abstention_rate": 0.0,
+          "error_per_all_objects": 0.5899339933993399,
+          "conditional_error": 0.5899339933993399,
+          "conditional_error_ci95": [
+            0.5107054455445544,
+            0.6674917491749175
+          ],
+          "review_cost_loss": 0.5899339933993399,
+          "review_cost_loss_ci95": [
+            0.5107054455445544,
+            0.6674917491749175
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.5899339933993399,
+            "0.25": 0.5899339933993399,
+            "0.5": 0.5899339933993399,
+            "0.75": 0.5899339933993399,
+            "1": 0.5899339933993399
+          },
+          "cost_delta_vs_legacy": 0.0,
+          "cost_delta_vs_legacy_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "random": {
+          "coverage": 1.0,
+          "coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "abstention_rate": 0.0,
+          "error_per_all_objects": 0.6004125412541256,
+          "conditional_error": 0.6004125412541256,
+          "conditional_error_ci95": [
+            0.5352537128712869,
+            0.6649408690869085
+          ],
+          "review_cost_loss": 0.6004125412541256,
+          "review_cost_loss_ci95": [
+            0.5352537128712869,
+            0.6649408690869085
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.6004125412541256,
+            "0.25": 0.6004125412541256,
+            "0.5": 0.6004125412541256,
+            "0.75": 0.6004125412541256,
+            "1": 0.6004125412541256
+          },
+          "cost_delta_vs_legacy": 0.0,
+          "cost_delta_vs_legacy_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "targeted": {
+          "coverage": 1.0,
+          "coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "abstention_rate": 0.0,
+          "error_per_all_objects": 0.7533003300330032,
+          "conditional_error": 0.7533003300330032,
+          "conditional_error_ci95": [
+            0.682322607260726,
+            0.820957095709571
+          ],
+          "review_cost_loss": 0.7533003300330032,
+          "review_cost_loss_ci95": [
+            0.682322607260726,
+            0.820957095709571
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.7533003300330032,
+            "0.25": 0.7533003300330032,
+            "0.5": 0.7533003300330032,
+            "0.75": 0.7533003300330032,
+            "1": 0.7533003300330032
+          },
+          "cost_delta_vs_legacy": 0.0,
+          "cost_delta_vs_legacy_ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "unique_strict_majority": {
+        "stability_check": {
+          "original_accepted": 78.0,
+          "can_change_to_different_class": 0,
+          "can_be_forced_to_abstain": 78
+        },
+        "clean": {
+          "coverage": 0.7722772277227723,
+          "coverage_ci95": [
+            0.6831683168316832,
+            0.8514851485148515
+          ],
+          "abstention_rate": 0.2277227722772277,
+          "error_per_all_objects": 0.4636963696369637,
+          "conditional_error": 0.6004273504273504,
+          "conditional_error_ci95": [
+            0.5105381885049606,
+            0.6861471861471861
+          ],
+          "review_cost_loss": 0.5775577557755776,
+          "review_cost_loss_ci95": [
+            0.5082508250825082,
+            0.6435643564356436
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.4636963696369637,
+            "0.25": 0.5206270627062706,
+            "0.5": 0.5775577557755776,
+            "0.75": 0.6344884488448845,
+            "1": 0.6914191419141914
+          },
+          "cost_delta_vs_legacy": -0.012376237623762379,
+          "cost_delta_vs_legacy_ci95": [
+            -0.05280528052805281,
+            0.027227722772277228
+          ]
+        },
+        "random": {
+          "coverage": 0.5942244224422438,
+          "coverage_ci95": [
+            0.5713696369636961,
+            0.6153465346534647
+          ],
+          "abstention_rate": 0.4057755775577562,
+          "error_per_all_objects": 0.359048404840484,
+          "conditional_error": 0.6042303063963717,
+          "conditional_error_ci95": [
+            0.5281560193406856,
+            0.6771558453221105
+          ],
+          "review_cost_loss": 0.561936193619362,
+          "review_cost_loss_ci95": [
+            0.5169685093509347,
+            0.605542491749175
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.359048404840484,
+            "0.25": 0.4604922992299231,
+            "0.5": 0.5619361936193621,
+            "0.75": 0.6633800880088012,
+            "1": 0.7648239823982401
+          },
+          "cost_delta_vs_legacy": -0.038476347634763465,
+          "cost_delta_vs_legacy_ci95": [
+            -0.0691333195819582,
+            -0.007700082508250818
+          ]
+        },
+        "targeted": {
+          "coverage": 0.7920792079207921,
+          "coverage_ci95": [
+            0.7128712871287128,
+            0.8712871287128713
+          ],
+          "abstention_rate": 0.20792079207920788,
+          "error_per_all_objects": 0.6691419141914191,
+          "conditional_error": 0.8447916666666666,
+          "conditional_error_ci95": [
+            0.7961584444033073,
+            0.8912601626016257
+          ],
+          "review_cost_loss": 0.773102310231023,
+          "review_cost_loss_ci95": [
+            0.726897689768977,
+            0.8176773927392738
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.6691419141914191,
+            "0.25": 0.721122112211221,
+            "0.5": 0.773102310231023,
+            "0.75": 0.8250825082508251,
+            "1": 0.877062706270627
+          },
+          "cost_delta_vs_legacy": 0.019801980198019802,
+          "cost_delta_vs_legacy_ci95": [
+            -0.0297029702970297,
+            0.06683168316831684
+          ]
+        }
+      },
+      "unique_ge_60": {
+        "stability_check": {
+          "original_accepted": 78.0,
+          "can_change_to_different_class": 0,
+          "can_be_forced_to_abstain": 78
+        },
+        "clean": {
+          "coverage": 0.7722772277227723,
+          "coverage_ci95": [
+            0.6831683168316832,
+            0.8514851485148515
+          ],
+          "abstention_rate": 0.2277227722772277,
+          "error_per_all_objects": 0.4636963696369637,
+          "conditional_error": 0.6004273504273504,
+          "conditional_error_ci95": [
+            0.5105381885049606,
+            0.6861471861471861
+          ],
+          "review_cost_loss": 0.5775577557755776,
+          "review_cost_loss_ci95": [
+            0.5082508250825082,
+            0.6435643564356436
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.4636963696369637,
+            "0.25": 0.5206270627062706,
+            "0.5": 0.5775577557755776,
+            "0.75": 0.6344884488448845,
+            "1": 0.6914191419141914
+          },
+          "cost_delta_vs_legacy": -0.012376237623762379,
+          "cost_delta_vs_legacy_ci95": [
+            -0.05280528052805281,
+            0.027227722772277228
+          ]
+        },
+        "random": {
+          "coverage": 0.5942244224422438,
+          "coverage_ci95": [
+            0.5713696369636961,
+            0.6153465346534647
+          ],
+          "abstention_rate": 0.4057755775577562,
+          "error_per_all_objects": 0.359048404840484,
+          "conditional_error": 0.6042303063963717,
+          "conditional_error_ci95": [
+            0.5281560193406856,
+            0.6771558453221105
+          ],
+          "review_cost_loss": 0.561936193619362,
+          "review_cost_loss_ci95": [
+            0.5169685093509347,
+            0.605542491749175
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.359048404840484,
+            "0.25": 0.4604922992299231,
+            "0.5": 0.5619361936193621,
+            "0.75": 0.6633800880088012,
+            "1": 0.7648239823982401
+          },
+          "cost_delta_vs_legacy": -0.038476347634763465,
+          "cost_delta_vs_legacy_ci95": [
+            -0.0691333195819582,
+            -0.007700082508250818
+          ]
+        },
+        "targeted": {
+          "coverage": 0.7920792079207921,
+          "coverage_ci95": [
+            0.7128712871287128,
+            0.8712871287128713
+          ],
+          "abstention_rate": 0.20792079207920788,
+          "error_per_all_objects": 0.6691419141914191,
+          "conditional_error": 0.8447916666666666,
+          "conditional_error_ci95": [
+            0.7961584444033073,
+            0.8912601626016257
+          ],
+          "review_cost_loss": 0.773102310231023,
+          "review_cost_loss_ci95": [
+            0.726897689768977,
+            0.8176773927392738
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.6691419141914191,
+            "0.25": 0.721122112211221,
+            "0.5": 0.773102310231023,
+            "0.75": 0.8250825082508251,
+            "1": 0.877062706270627
+          },
+          "cost_delta_vs_legacy": 0.019801980198019802,
+          "cost_delta_vs_legacy_ci95": [
+            -0.0297029702970297,
+            0.06683168316831684
+          ]
+        }
+      },
+      "unique_ge_two_thirds": {
+        "stability_check": {
+          "original_accepted": 74.0,
+          "can_change_to_different_class": 0,
+          "can_be_forced_to_abstain": 74
+        },
+        "clean": {
+          "coverage": 0.7326732673267327,
+          "coverage_ci95": [
+            0.6435643564356436,
+            0.8217821782178217
+          ],
+          "abstention_rate": 0.26732673267326734,
+          "error_per_all_objects": 0.433993399339934,
+          "conditional_error": 0.5923423423423424,
+          "conditional_error_ci95": [
+            0.5021335341365462,
+            0.6799528985507245
+          ],
+          "review_cost_loss": 0.5676567656765676,
+          "review_cost_loss_ci95": [
+            0.5016501650165015,
+            0.6328382838283827
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.433993399339934,
+            "0.25": 0.5008250825082509,
+            "0.5": 0.5676567656765676,
+            "0.75": 0.6344884488448845,
+            "1": 0.7013201320132014
+          },
+          "cost_delta_vs_legacy": -0.022277227722772276,
+          "cost_delta_vs_legacy_ci95": [
+            -0.06765676567656766,
+            0.022277227722772273
+          ]
+        },
+        "random": {
+          "coverage": 0.5615511551155112,
+          "coverage_ci95": [
+            0.531188118811881,
+            0.5898514851485143
+          ],
+          "abstention_rate": 0.43844884488448876,
+          "error_per_all_objects": 0.33528602860286033,
+          "conditional_error": 0.5970712116759725,
+          "conditional_error_ci95": [
+            0.5213663730901883,
+            0.6708370484837001
+          ],
+          "review_cost_loss": 0.5545104510451045,
+          "review_cost_loss_ci95": [
+            0.5122105335533552,
+            0.595765607810781
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.33528602860286033,
+            "0.25": 0.4448982398239825,
+            "0.5": 0.5545104510451047,
+            "0.75": 0.6641226622662268,
+            "1": 0.773734873487349
+          },
+          "cost_delta_vs_legacy": -0.04590209020902089,
+          "cost_delta_vs_legacy_ci95": [
+            -0.0815054317931793,
+            -0.010435574807480762
+          ]
+        },
+        "targeted": {
+          "coverage": 0.7920792079207921,
+          "coverage_ci95": [
+            0.7128712871287128,
+            0.8712871287128713
+          ],
+          "abstention_rate": 0.20792079207920788,
+          "error_per_all_objects": 0.6691419141914191,
+          "conditional_error": 0.8447916666666666,
+          "conditional_error_ci95": [
+            0.7961584444033073,
+            0.8912601626016257
+          ],
+          "review_cost_loss": 0.773102310231023,
+          "review_cost_loss_ci95": [
+            0.726897689768977,
+            0.8176773927392738
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.6691419141914191,
+            "0.25": 0.721122112211221,
+            "0.5": 0.773102310231023,
+            "0.75": 0.8250825082508251,
+            "1": 0.877062706270627
+          },
+          "cost_delta_vs_legacy": 0.019801980198019802,
+          "cost_delta_vs_legacy_ci95": [
+            -0.0297029702970297,
+            0.06683168316831684
+          ]
+        }
+      },
+      "unique_ge_75": {
+        "stability_check": {
+          "original_accepted": 0.0,
+          "can_change_to_different_class": 0,
+          "can_be_forced_to_abstain": 0
+        },
+        "clean": {
+          "coverage": 0.0,
+          "coverage_ci95": [
+            0.0,
+            0.0
+          ],
+          "abstention_rate": 1.0,
+          "error_per_all_objects": 0.0,
+          "conditional_error": null,
+          "conditional_error_ci95": null,
+          "review_cost_loss": 0.5,
+          "review_cost_loss_ci95": [
+            0.5,
+            0.5
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.0,
+            "0.25": 0.25,
+            "0.5": 0.5,
+            "0.75": 0.75,
+            "1": 1.0
+          },
+          "cost_delta_vs_legacy": -0.08993399339933995,
+          "cost_delta_vs_legacy_ci95": [
+            -0.1674917491749175,
+            -0.010705445544554756
+          ]
+        },
+        "random": {
+          "coverage": 0.10610561056105611,
+          "coverage_ci95": [
+            0.09760519801980196,
+            0.11567656765676566
+          ],
+          "abstention_rate": 0.893894389438944,
+          "error_per_all_objects": 0.06603410341034102,
+          "conditional_error": 0.622343182996371,
+          "conditional_error_ci95": [
+            0.560042685385963,
+            0.6826501211666369
+          ],
+          "review_cost_loss": 0.5129812981298131,
+          "review_cost_loss_ci95": [
+            0.5062293729372936,
+            0.5197060643564355
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.06603410341034102,
+            "0.25": 0.28950770077007704,
+            "0.5": 0.512981298129813,
+            "0.75": 0.736454895489549,
+            "1": 0.9599284928492849
+          },
+          "cost_delta_vs_legacy": -0.08743124312431243,
+          "cost_delta_vs_legacy_ci95": [
+            -0.14604063531353137,
+            -0.02828451595159519
+          ]
+        },
+        "targeted": {
+          "coverage": 0.7920792079207921,
+          "coverage_ci95": [
+            0.7128712871287128,
+            0.8712871287128713
+          ],
+          "abstention_rate": 0.20792079207920788,
+          "error_per_all_objects": 0.6691419141914191,
+          "conditional_error": 0.8447916666666666,
+          "conditional_error_ci95": [
+            0.7961584444033073,
+            0.8912601626016257
+          ],
+          "review_cost_loss": 0.773102310231023,
+          "review_cost_loss_ci95": [
+            0.726897689768977,
+            0.8176773927392738
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.6691419141914191,
+            "0.25": 0.721122112211221,
+            "0.5": 0.773102310231023,
+            "0.75": 0.8250825082508251,
+            "1": 0.877062706270627
+          },
+          "cost_delta_vs_legacy": 0.019801980198019802,
+          "cost_delta_vs_legacy_ci95": [
+            -0.0297029702970297,
+            0.06683168316831684
+          ]
+        }
+      },
+      "unique_unanimity": {
+        "stability_check": {
+          "original_accepted": 0.0,
+          "can_change_to_different_class": 0,
+          "can_be_forced_to_abstain": 0
+        },
+        "clean": {
+          "coverage": 0.0,
+          "coverage_ci95": [
+            0.0,
+            0.0
+          ],
+          "abstention_rate": 1.0,
+          "error_per_all_objects": 0.0,
+          "conditional_error": null,
+          "conditional_error_ci95": null,
+          "review_cost_loss": 0.5,
+          "review_cost_loss_ci95": [
+            0.5,
+            0.5
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.0,
+            "0.25": 0.25,
+            "0.5": 0.5,
+            "0.75": 0.75,
+            "1": 1.0
+          },
+          "cost_delta_vs_legacy": -0.08993399339933995,
+          "cost_delta_vs_legacy_ci95": [
+            -0.1674917491749175,
+            -0.010705445544554756
+          ]
+        },
+        "random": {
+          "coverage": 0.09694719471947195,
+          "coverage_ci95": [
+            0.08745874587458743,
+            0.1072607260726073
+          ],
+          "abstention_rate": 0.903052805280528,
+          "error_per_all_objects": 0.05885588558855884,
+          "conditional_error": 0.60709219858156,
+          "conditional_error_ci95": [
+            0.5448080590124451,
+            0.6682331386694146
+          ],
+          "review_cost_loss": 0.5103822882288229,
+          "review_cost_loss_ci95": [
+            0.5042612073707368,
+            0.5165033690869085
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.05885588558855884,
+            "0.25": 0.28461908690869087,
+            "0.5": 0.5103822882288228,
+            "0.75": 0.7361454895489548,
+            "1": 0.9619086908690868
+          },
+          "cost_delta_vs_legacy": -0.09003025302530253,
+          "cost_delta_vs_legacy_ci95": [
+            -0.14925845709570956,
+            -0.030029909240924142
+          ]
+        },
+        "targeted": {
+          "coverage": 0.7326732673267327,
+          "coverage_ci95": [
+            0.6435643564356436,
+            0.8118811881188119
+          ],
+          "abstention_rate": 0.26732673267326734,
+          "error_per_all_objects": 0.6097359735973598,
+          "conditional_error": 0.8322072072072073,
+          "conditional_error_ci95": [
+            0.7808206006322443,
+            0.8815789473684211
+          ],
+          "review_cost_loss": 0.7433993399339933,
+          "review_cost_loss_ci95": [
+            0.698019801980198,
+            0.7896039603960396
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.6097359735973598,
+            "0.25": 0.6765676567656767,
+            "0.5": 0.7433993399339934,
+            "0.75": 0.8102310231023102,
+            "1": 0.8770627062706271
+          },
+          "cost_delta_vs_legacy": -0.009900990099009901,
+          "cost_delta_vs_legacy_ci95": [
+            -0.06435643564356436,
+            0.04455445544554455
+          ]
+        }
+      },
+      "stable_strict_majority": {
+        "stability_check": {
+          "original_accepted": 0.0,
+          "can_change_to_different_class": 0,
+          "can_be_forced_to_abstain": 0
+        },
+        "clean": {
+          "coverage": 0.0,
+          "coverage_ci95": [
+            0.0,
+            0.0
+          ],
+          "abstention_rate": 1.0,
+          "error_per_all_objects": 0.0,
+          "conditional_error": null,
+          "conditional_error_ci95": null,
+          "review_cost_loss": 0.5,
+          "review_cost_loss_ci95": [
+            0.5,
+            0.5
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.0,
+            "0.25": 0.25,
+            "0.5": 0.5,
+            "0.75": 0.75,
+            "1": 1.0
+          },
+          "cost_delta_vs_legacy": -0.08993399339933995,
+          "cost_delta_vs_legacy_ci95": [
+            -0.1674917491749175,
+            -0.010705445544554756
+          ]
+        },
+        "random": {
+          "coverage": 0.06501650165016495,
+          "coverage_ci95": [
+            0.05775577557755772,
+            0.07161716171617152
+          ],
+          "abstention_rate": 0.9349834983498351,
+          "error_per_all_objects": 0.03913641364136413,
+          "conditional_error": 0.601945854483926,
+          "conditional_error_ci95": [
+            0.511395164923415,
+            0.688024697316529
+          ],
+          "review_cost_loss": 0.5066281628162815,
+          "review_cost_loss_ci95": [
+            0.5007284790979095,
+            0.5122249724972496
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.03913641364136413,
+            "0.25": 0.2728822882288229,
+            "0.5": 0.5066281628162816,
+            "0.75": 0.7403740374037404,
+            "1": 0.9741199119911992
+          },
+          "cost_delta_vs_legacy": -0.09378437843784379,
+          "cost_delta_vs_legacy_ci95": [
+            -0.15320510176017602,
+            -0.03344231298129815
+          ]
+        },
+        "targeted": {
+          "coverage": 0.5643564356435643,
+          "coverage_ci95": [
+            0.46534653465346537,
+            0.6633663366336634
+          ],
+          "abstention_rate": 0.4356435643564357,
+          "error_per_all_objects": 0.45874587458745875,
+          "conditional_error": 0.8128654970760235,
+          "conditional_error_ci95": [
+            0.7530289502164501,
+            0.8703752955082742
+          ],
+          "review_cost_loss": 0.6765676567656765,
+          "review_cost_loss_ci95": [
+            0.6328382838283828,
+            0.7219471947194719
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.45874587458745875,
+            "0.25": 0.5676567656765676,
+            "0.5": 0.6765676567656767,
+            "0.75": 0.7854785478547855,
+            "1": 0.8943894389438944
+          },
+          "cost_delta_vs_legacy": -0.07673267326732673,
+          "cost_delta_vs_legacy_ci95": [
+            -0.13861386138613863,
+            -0.012376237623762377
+          ]
+        }
+      }
+    },
+    "control": {
+      "legacy_argmax": {
+        "stability_check": {
+          "original_accepted": 49.0,
+          "can_change_to_different_class": 4,
+          "can_be_forced_to_abstain": 0
+        },
+        "clean": {
+          "coverage": 1.0,
+          "coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "abstention_rate": 0.0,
+          "error_per_all_objects": 0.44217687074829926,
+          "conditional_error": 0.44217687074829926,
+          "conditional_error_ci95": [
+            0.32653061224489793,
+            0.554421768707483
+          ],
+          "review_cost_loss": 0.44217687074829926,
+          "review_cost_loss_ci95": [
+            0.32653061224489793,
+            0.554421768707483
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.44217687074829926,
+            "0.25": 0.44217687074829926,
+            "0.5": 0.44217687074829926,
+            "0.75": 0.44217687074829926,
+            "1": 0.44217687074829926
+          },
+          "cost_delta_vs_legacy": 0.0,
+          "cost_delta_vs_legacy_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "random": {
+          "coverage": 1.0,
+          "coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "abstention_rate": 0.0,
+          "error_per_all_objects": 0.445578231292517,
+          "conditional_error": 0.445578231292517,
+          "conditional_error_ci95": [
+            0.336734693877551,
+            0.554421768707483
+          ],
+          "review_cost_loss": 0.445578231292517,
+          "review_cost_loss_ci95": [
+            0.336734693877551,
+            0.554421768707483
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.445578231292517,
+            "0.25": 0.445578231292517,
+            "0.5": 0.445578231292517,
+            "0.75": 0.445578231292517,
+            "1": 0.445578231292517
+          },
+          "cost_delta_vs_legacy": 0.0,
+          "cost_delta_vs_legacy_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "targeted": {
+          "coverage": 1.0,
+          "coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "abstention_rate": 0.0,
+          "error_per_all_objects": 0.4829931972789115,
+          "conditional_error": 0.4829931972789115,
+          "conditional_error_ci95": [
+            0.3673469387755102,
+            0.5986394557823129
+          ],
+          "review_cost_loss": 0.4829931972789115,
+          "review_cost_loss_ci95": [
+            0.3673469387755102,
+            0.5986394557823129
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.4829931972789115,
+            "0.25": 0.4829931972789115,
+            "0.5": 0.4829931972789115,
+            "0.75": 0.4829931972789115,
+            "1": 0.4829931972789115
+          },
+          "cost_delta_vs_legacy": 0.0,
+          "cost_delta_vs_legacy_ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "unique_strict_majority": {
+        "stability_check": {
+          "original_accepted": 49.0,
+          "can_change_to_different_class": 0,
+          "can_be_forced_to_abstain": 11
+        },
+        "clean": {
+          "coverage": 1.0,
+          "coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "abstention_rate": 0.0,
+          "error_per_all_objects": 0.44217687074829926,
+          "conditional_error": 0.44217687074829926,
+          "conditional_error_ci95": [
+            0.32653061224489793,
+            0.554421768707483
+          ],
+          "review_cost_loss": 0.44217687074829926,
+          "review_cost_loss_ci95": [
+            0.32653061224489793,
+            0.554421768707483
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.44217687074829926,
+            "0.25": 0.44217687074829926,
+            "0.5": 0.44217687074829926,
+            "0.75": 0.44217687074829926,
+            "1": 0.44217687074829926
+          },
+          "cost_delta_vs_legacy": 0.0,
+          "cost_delta_vs_legacy_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "random": {
+          "coverage": 0.9302721088435372,
+          "coverage_ci95": [
+            0.891156462585034,
+            0.9642857142857143
+          ],
+          "abstention_rate": 0.06972789115646283,
+          "error_per_all_objects": 0.413265306122449,
+          "conditional_error": 0.44424131627056684,
+          "conditional_error_ci95": [
+            0.3302264100014692,
+            0.5578077564637196
+          ],
+          "review_cost_loss": 0.4481292517006803,
+          "review_cost_loss_ci95": [
+            0.34438775510204084,
+            0.5544217687074829
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.413265306122449,
+            "0.25": 0.43069727891156473,
+            "0.5": 0.4481292517006804,
+            "0.75": 0.4655612244897961,
+            "1": 0.4829931972789118
+          },
+          "cost_delta_vs_legacy": 0.0025510204081632677,
+          "cost_delta_vs_legacy_ci95": [
+            -0.01530612244897959,
+            0.02040816326530613
+          ]
+        },
+        "targeted": {
+          "coverage": 0.8775510204081632,
+          "coverage_ci95": [
+            0.7755102040816326,
+            0.9591836734693877
+          ],
+          "abstention_rate": 0.12244897959183676,
+          "error_per_all_objects": 0.44217687074829926,
+          "conditional_error": 0.503875968992248,
+          "conditional_error_ci95": [
+            0.38405797101449274,
+            0.6222420634920631
+          ],
+          "review_cost_loss": 0.5034013605442177,
+          "review_cost_loss_ci95": [
+            0.3979591836734694,
+            0.608843537414966
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.44217687074829926,
+            "0.25": 0.4727891156462585,
+            "0.5": 0.5034013605442176,
+            "0.75": 0.5340136054421768,
+            "1": 0.564625850340136
+          },
+          "cost_delta_vs_legacy": 0.02040816326530612,
+          "cost_delta_vs_legacy_ci95": [
+            -0.030612244897959183,
+            0.07142857142857142
+          ]
+        }
+      },
+      "unique_ge_60": {
+        "stability_check": {
+          "original_accepted": 49.0,
+          "can_change_to_different_class": 0,
+          "can_be_forced_to_abstain": 11
+        },
+        "clean": {
+          "coverage": 1.0,
+          "coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "abstention_rate": 0.0,
+          "error_per_all_objects": 0.44217687074829926,
+          "conditional_error": 0.44217687074829926,
+          "conditional_error_ci95": [
+            0.32653061224489793,
+            0.554421768707483
+          ],
+          "review_cost_loss": 0.44217687074829926,
+          "review_cost_loss_ci95": [
+            0.32653061224489793,
+            0.554421768707483
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.44217687074829926,
+            "0.25": 0.44217687074829926,
+            "0.5": 0.44217687074829926,
+            "0.75": 0.44217687074829926,
+            "1": 0.44217687074829926
+          },
+          "cost_delta_vs_legacy": 0.0,
+          "cost_delta_vs_legacy_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "random": {
+          "coverage": 0.9302721088435372,
+          "coverage_ci95": [
+            0.891156462585034,
+            0.9642857142857143
+          ],
+          "abstention_rate": 0.06972789115646283,
+          "error_per_all_objects": 0.413265306122449,
+          "conditional_error": 0.44424131627056684,
+          "conditional_error_ci95": [
+            0.3302264100014692,
+            0.5578077564637196
+          ],
+          "review_cost_loss": 0.4481292517006803,
+          "review_cost_loss_ci95": [
+            0.34438775510204084,
+            0.5544217687074829
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.413265306122449,
+            "0.25": 0.43069727891156473,
+            "0.5": 0.4481292517006804,
+            "0.75": 0.4655612244897961,
+            "1": 0.4829931972789118
+          },
+          "cost_delta_vs_legacy": 0.0025510204081632677,
+          "cost_delta_vs_legacy_ci95": [
+            -0.01530612244897959,
+            0.02040816326530613
+          ]
+        },
+        "targeted": {
+          "coverage": 0.8775510204081632,
+          "coverage_ci95": [
+            0.7755102040816326,
+            0.9591836734693877
+          ],
+          "abstention_rate": 0.12244897959183676,
+          "error_per_all_objects": 0.44217687074829926,
+          "conditional_error": 0.503875968992248,
+          "conditional_error_ci95": [
+            0.38405797101449274,
+            0.6222420634920631
+          ],
+          "review_cost_loss": 0.5034013605442177,
+          "review_cost_loss_ci95": [
+            0.3979591836734694,
+            0.608843537414966
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.44217687074829926,
+            "0.25": 0.4727891156462585,
+            "0.5": 0.5034013605442176,
+            "0.75": 0.5340136054421768,
+            "1": 0.564625850340136
+          },
+          "cost_delta_vs_legacy": 0.02040816326530612,
+          "cost_delta_vs_legacy_ci95": [
+            -0.030612244897959183,
+            0.07142857142857142
+          ]
+        }
+      },
+      "unique_ge_two_thirds": {
+        "stability_check": {
+          "original_accepted": 49.0,
+          "can_change_to_different_class": 0,
+          "can_be_forced_to_abstain": 11
+        },
+        "clean": {
+          "coverage": 1.0,
+          "coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "abstention_rate": 0.0,
+          "error_per_all_objects": 0.44217687074829926,
+          "conditional_error": 0.44217687074829926,
+          "conditional_error_ci95": [
+            0.32653061224489793,
+            0.554421768707483
+          ],
+          "review_cost_loss": 0.44217687074829926,
+          "review_cost_loss_ci95": [
+            0.32653061224489793,
+            0.554421768707483
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.44217687074829926,
+            "0.25": 0.44217687074829926,
+            "0.5": 0.44217687074829926,
+            "0.75": 0.44217687074829926,
+            "1": 0.44217687074829926
+          },
+          "cost_delta_vs_legacy": 0.0,
+          "cost_delta_vs_legacy_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "random": {
+          "coverage": 0.9302721088435372,
+          "coverage_ci95": [
+            0.891156462585034,
+            0.9642857142857143
+          ],
+          "abstention_rate": 0.06972789115646283,
+          "error_per_all_objects": 0.413265306122449,
+          "conditional_error": 0.44424131627056684,
+          "conditional_error_ci95": [
+            0.3302264100014692,
+            0.5578077564637196
+          ],
+          "review_cost_loss": 0.4481292517006803,
+          "review_cost_loss_ci95": [
+            0.34438775510204084,
+            0.5544217687074829
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.413265306122449,
+            "0.25": 0.43069727891156473,
+            "0.5": 0.4481292517006804,
+            "0.75": 0.4655612244897961,
+            "1": 0.4829931972789118
+          },
+          "cost_delta_vs_legacy": 0.0025510204081632677,
+          "cost_delta_vs_legacy_ci95": [
+            -0.01530612244897959,
+            0.02040816326530613
+          ]
+        },
+        "targeted": {
+          "coverage": 0.8775510204081632,
+          "coverage_ci95": [
+            0.7755102040816326,
+            0.9591836734693877
+          ],
+          "abstention_rate": 0.12244897959183676,
+          "error_per_all_objects": 0.44217687074829926,
+          "conditional_error": 0.503875968992248,
+          "conditional_error_ci95": [
+            0.38405797101449274,
+            0.6222420634920631
+          ],
+          "review_cost_loss": 0.5034013605442177,
+          "review_cost_loss_ci95": [
+            0.3979591836734694,
+            0.608843537414966
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.44217687074829926,
+            "0.25": 0.4727891156462585,
+            "0.5": 0.5034013605442176,
+            "0.75": 0.5340136054421768,
+            "1": 0.564625850340136
+          },
+          "cost_delta_vs_legacy": 0.02040816326530612,
+          "cost_delta_vs_legacy_ci95": [
+            -0.030612244897959183,
+            0.07142857142857142
+          ]
+        }
+      },
+      "unique_ge_75": {
+        "stability_check": {
+          "original_accepted": 49.0,
+          "can_change_to_different_class": 0,
+          "can_be_forced_to_abstain": 48
+        },
+        "clean": {
+          "coverage": 1.0,
+          "coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "abstention_rate": 0.0,
+          "error_per_all_objects": 0.44217687074829926,
+          "conditional_error": 0.44217687074829926,
+          "conditional_error_ci95": [
+            0.32653061224489793,
+            0.554421768707483
+          ],
+          "review_cost_loss": 0.44217687074829926,
+          "review_cost_loss_ci95": [
+            0.32653061224489793,
+            0.554421768707483
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.44217687074829926,
+            "0.25": 0.44217687074829926,
+            "0.5": 0.44217687074829926,
+            "0.75": 0.44217687074829926,
+            "1": 0.44217687074829926
+          },
+          "cost_delta_vs_legacy": 0.0,
+          "cost_delta_vs_legacy_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "random": {
+          "coverage": 0.7414965986394558,
+          "coverage_ci95": [
+            0.7295918367346939,
+            0.7568027210884353
+          ],
+          "abstention_rate": 0.25850340136054417,
+          "error_per_all_objects": 0.32568027210884354,
+          "conditional_error": 0.4392201834862385,
+          "conditional_error_ci95": [
+            0.3252072704081633,
+            0.5536591208998366
+          ],
+          "review_cost_loss": 0.4549319727891157,
+          "review_cost_loss_ci95": [
+            0.369047619047619,
+            0.5399659863945578
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.32568027210884354,
+            "0.25": 0.39030612244897955,
+            "0.5": 0.4549319727891156,
+            "0.75": 0.5195578231292517,
+            "1": 0.5841836734693877
+          },
+          "cost_delta_vs_legacy": 0.009353741496598643,
+          "cost_delta_vs_legacy_ci95": [
+            -0.02125850340136054,
+            0.03996598639455782
+          ]
+        },
+        "targeted": {
+          "coverage": 0.6122448979591837,
+          "coverage_ci95": [
+            0.4897959183673469,
+            0.7551020408163265
+          ],
+          "abstention_rate": 0.3877551020408163,
+          "error_per_all_objects": 0.44217687074829926,
+          "conditional_error": 0.7222222222222221,
+          "conditional_error_ci95": [
+            0.6222222222222222,
+            0.8214388341543514
+          ],
+          "review_cost_loss": 0.6360544217687075,
+          "review_cost_loss_ci95": [
+            0.5714285714285714,
+            0.7040816326530612
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.44217687074829926,
+            "0.25": 0.5391156462585034,
+            "0.5": 0.6360544217687074,
+            "0.75": 0.7329931972789114,
+            "1": 0.8299319727891156
+          },
+          "cost_delta_vs_legacy": 0.15306122448979592,
+          "cost_delta_vs_legacy_ci95": [
+            0.08163265306122448,
+            0.22448979591836735
+          ]
+        }
+      },
+      "unique_unanimity": {
+        "stability_check": {
+          "original_accepted": 49.0,
+          "can_change_to_different_class": 0,
+          "can_be_forced_to_abstain": 49
+        },
+        "clean": {
+          "coverage": 1.0,
+          "coverage_ci95": [
+            1.0,
+            1.0
+          ],
+          "abstention_rate": 0.0,
+          "error_per_all_objects": 0.44217687074829926,
+          "conditional_error": 0.44217687074829926,
+          "conditional_error_ci95": [
+            0.32653061224489793,
+            0.554421768707483
+          ],
+          "review_cost_loss": 0.44217687074829926,
+          "review_cost_loss_ci95": [
+            0.32653061224489793,
+            0.554421768707483
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.44217687074829926,
+            "0.25": 0.44217687074829926,
+            "0.5": 0.44217687074829926,
+            "0.75": 0.44217687074829926,
+            "1": 0.44217687074829926
+          },
+          "cost_delta_vs_legacy": 0.0,
+          "cost_delta_vs_legacy_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "random": {
+          "coverage": 0.7363945578231293,
+          "coverage_ci95": [
+            0.727891156462585,
+            0.7448979591836735
+          ],
+          "abstention_rate": 0.26360544217687065,
+          "error_per_all_objects": 0.32568027210884354,
+          "conditional_error": 0.4422632794457274,
+          "conditional_error_ci95": [
+            0.32758520913154526,
+            0.5559502710592159
+          ],
+          "review_cost_loss": 0.4574829931972789,
+          "review_cost_loss_ci95": [
+            0.3732993197278911,
+            0.5408375850340134
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.32568027210884354,
+            "0.25": 0.39158163265306123,
+            "0.5": 0.45748299319727886,
+            "0.75": 0.5233843537414965,
+            "1": 0.5892857142857142
+          },
+          "cost_delta_vs_legacy": 0.011904761904761906,
+          "cost_delta_vs_legacy_ci95": [
+            -0.018707482993197275,
+            0.04251700680272108
+          ]
+        },
+        "targeted": {
+          "coverage": 0.5918367346938775,
+          "coverage_ci95": [
+            0.4489795918367347,
+            0.7346938775510204
+          ],
+          "abstention_rate": 0.40816326530612246,
+          "error_per_all_objects": 0.44217687074829926,
+          "conditional_error": 0.7471264367816091,
+          "conditional_error_ci95": [
+            0.6562326388888889,
+            0.8390855911330048
+          ],
+          "review_cost_loss": 0.6462585034013606,
+          "review_cost_loss_ci95": [
+            0.5850340136054422,
+            0.7142857142857143
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.44217687074829926,
+            "0.25": 0.5442176870748299,
+            "0.5": 0.6462585034013605,
+            "0.75": 0.7482993197278911,
+            "1": 0.8503401360544217
+          },
+          "cost_delta_vs_legacy": 0.16326530612244897,
+          "cost_delta_vs_legacy_ci95": [
+            0.09183673469387756,
+            0.23469387755102042
+          ]
+        }
+      },
+      "stable_strict_majority": {
+        "stability_check": {
+          "original_accepted": 38.0,
+          "can_change_to_different_class": 0,
+          "can_be_forced_to_abstain": 38
+        },
+        "clean": {
+          "coverage": 0.7755102040816326,
+          "coverage_ci95": [
+            0.6530612244897959,
+            0.8775510204081632
+          ],
+          "abstention_rate": 0.22448979591836737,
+          "error_per_all_objects": 0.3503401360544217,
+          "conditional_error": 0.45175438596491224,
+          "conditional_error_ci95": [
+            0.32870039682539687,
+            0.576960784313725
+          ],
+          "review_cost_loss": 0.4625850340136054,
+          "review_cost_loss_ci95": [
+            0.3673469387755102,
+            0.5612244897959183
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.3503401360544217,
+            "0.25": 0.40646258503401356,
+            "0.5": 0.4625850340136054,
+            "0.75": 0.5187074829931972,
+            "1": 0.5748299319727891
+          },
+          "cost_delta_vs_legacy": 0.02040816326530612,
+          "cost_delta_vs_legacy_ci95": [
+            -0.04081632653061224,
+            0.08163265306122448
+          ]
+        },
+        "random": {
+          "coverage": 0.5816326530612246,
+          "coverage_ci95": [
+            0.5034013605442179,
+            0.6513605442176871
+          ],
+          "abstention_rate": 0.4183673469387754,
+          "error_per_all_objects": 0.26105442176870747,
+          "conditional_error": 0.448830409356725,
+          "conditional_error_ci95": [
+            0.331351570964247,
+            0.5670586962463554
+          ],
+          "review_cost_loss": 0.4702380952380953,
+          "review_cost_loss_ci95": [
+            0.4013605442176871,
+            0.5382653061224489
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.26105442176870747,
+            "0.25": 0.3656462585034013,
+            "0.5": 0.4702380952380952,
+            "0.75": 0.574829931972789,
+            "1": 0.6794217687074828
+          },
+          "cost_delta_vs_legacy": 0.024659863945578234,
+          "cost_delta_vs_legacy_ci95": [
+            -0.028061224489795908,
+            0.07908163265306124
+          ]
+        },
+        "targeted": {
+          "coverage": 0.5714285714285714,
+          "coverage_ci95": [
+            0.42857142857142855,
+            0.7142857142857143
+          ],
+          "abstention_rate": 0.4285714285714286,
+          "error_per_all_objects": 0.42176870748299317,
+          "conditional_error": 0.738095238095238,
+          "conditional_error_ci95": [
+            0.6466666666666667,
+            0.8333333333333331
+          ],
+          "review_cost_loss": 0.6360544217687075,
+          "review_cost_loss_ci95": [
+            0.5748299319727891,
+            0.697278911564626
+          ],
+          "clean_cost_sensitivity": {
+            "0": 0.42176870748299317,
+            "0.25": 0.5289115646258503,
+            "0.5": 0.6360544217687074,
+            "0.75": 0.7431972789115646,
+            "1": 0.8503401360544218
+          },
+          "cost_delta_vs_legacy": 0.15306122448979592,
+          "cost_delta_vs_legacy_ci95": [
+            0.07142857142857142,
+            0.23469387755102042
+          ]
+        }
+      }
+    }
+  }
+}

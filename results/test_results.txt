@@ -1,0 +1,11 @@
+test_agreement (test_audit.AuditTests.test_agreement) ... ok
+test_flips (test_audit.AuditTests.test_flips) ... ok
+test_results (test_audit.AuditTests.test_results) ... ok
+test_scorer_tie (test_audit.AuditTests.test_scorer_tie) ... ok
+test_snapshot (test_audit.AuditTests.test_snapshot) ... ok
+test_threshold (test_audit.AuditTests.test_threshold) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.029s
+
+OK
