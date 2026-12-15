@@ -15,9 +15,9 @@ def score(votes):
 def export(dataset, out):
     with open(dataset, encoding='utf-8-sig', newline='') as f:
         rows = list(csv.DictReader(f))
-    assert len(rows) == len({r['id'] for r in rows}) == 150
+    assert len(rows) == len({r['id'] for r in rows}) == 52
     out.mkdir(parents=True, exist_ok=True)
-    with open(out/'scorer_150.jsonl', 'w', encoding='utf-8') as scorer, open(out/'slice_150.jsonl', 'w', encoding='utf-8') as slice_file:
+    with open(out/'scorer_52.jsonl', 'w', encoding='utf-8') as scorer, open(out/'slice_52.jsonl', 'w', encoding='utf-8') as slice_file:
         for r in rows:
             votes = {l:int(r[l]) for l in LABELS}
             assert all(0 <= v <= int(r['n_raters']) for v in votes.values())

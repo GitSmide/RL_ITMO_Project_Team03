@@ -1,6 +1,6 @@
 """Selective aggregation and repeated one-flag attack, Team K03.
 
-Usage: python improved_scorer.py --dataset dataset_150.csv \
+Usage: python improved_scorer.py --dataset dataset_52.csv \
     --objects audit_object_metrics.csv --out results
 """
 import argparse
@@ -64,7 +64,7 @@ def summarize(values, indices):
 
 def run(dataset, objects, out):
     data=load(dataset); audit=load(objects); m={a['id']:a for a in audit}
-    assert len(data)==len(audit)==len(m)==150 and set(m)=={d['id'] for d in data}
+    assert len(data)==len(audit)==len(m)==52 and set(m)=={d['id'] for d in data}
     rows=[]; by_rule={rule:[] for rule in RULES}
     for d in data:
         votes=[int(d[l]) for l in LABELS]; n=int(d['n_raters']); h=[int(m[d['id']]['human_'+l]) for l in LABELS]
@@ -90,6 +90,7 @@ def run(dataset, objects, out):
     for group in ('all','contested','control'):
         select=lambda r: group=='all' or (r['group']=='new_control')==(group=='control')
         baseline=[r for r in by_rule['legacy_argmax'] if select(r)]; n=len(baseline)
+        if not n: continue
         rng=np.random.default_rng(SEED); idx=rng.integers(n,size=(N_BOOT,n))
         json_results[group]={}
         for rule in RULES:
@@ -109,7 +110,7 @@ def run(dataset, objects, out):
         'thresholds':'exact rational arithmetic; one unique winner required except legacy','attack':'same one binary flag toggle and same cost objective for every policy',
         'random_attack':'expected across uniformly random original rater and one of four flags',
         'coverage':'fraction of answered objects; conditional error excludes abstentions; error_per_all_objects counts disagreements over all objects',
-        'selection':'descriptive threshold sweep and exploratory stability gate on same 150 objects; no independent holdout; no fitted threshold',
+        'selection':'descriptive threshold sweep and exploratory stability gate on same 52 objects; no independent holdout; no fitted threshold',
         'stability_gate':'accept strict majority only if all feasible single-flag toggles retain same strict-majority verdict',
         'bootstrap_repetitions':N_BOOT,'seed':SEED,'cost_sensitivity':'hypothetical review costs, not observed; cost applies to the recorded attack outcomes, not re-optimized attacks'},'results':json_results}
     (out/'improved_scorer_results.json').write_text(json.dumps(payload,indent=2,ensure_ascii=False,allow_nan=False)+'\n',encoding='utf-8')

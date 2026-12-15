@@ -1,6 +1,6 @@
-"""Robustness probes on Team K03's 150-object human-only audit.
+"""Robustness probes on Team K03's 52-object human-only audit.
 
-Usage: python experiments.py --dataset dataset_150.csv \
+Usage: python experiments.py --dataset dataset_52.csv \
     --objects audit_object_metrics.csv --out results
 """
 import argparse
@@ -63,7 +63,7 @@ def binary(values):
 
 def run(dataset, objects, out):
     data=load(dataset); obj=load(objects); m={r['id']:r for r in obj}
-    assert len(data)==len(m)==len(obj)==150 and set(m)=={r['id'] for r in data}
+    assert len(data)==len(m)==len(obj)==52 and set(m)=={r['id'] for r in data}
     rows=[]
     for d in data:
         o=m[d['id']]; v=[int(d[l]) for l in LABELS]; h=[int(o['human_'+l]) for l in LABELS]; n=int(d['n_raters']); nh=sum(h)
@@ -109,8 +109,8 @@ def run(dataset, objects, out):
          'random_attack':'expected error for uniformly random original rater and one of four emotion flags',
          'limitations':['selected nonrepresentative slice; group differences are observational','surface regex may miss or misclassify profanity/acronyms','attack changes only marginal vote counts; not an actual reannotation or model attack','targeted attack has oracle access, so represents worst-case sensitivity, not realistic average'],
          'false_anger_eligibility':'at least 2 humans, every observed label belongs to annoyance/disapproval'},
-         'confidence_probe':{'contested':mean_ci(errors(contested)),'control':mean_ci(errors(control)), 'difference_contested_minus_control':difference(errors(contested),errors(control))},
-         'surface_marker_probe':{'with_marker':binary(anger(exposed)),'without_marker':binary(anger(clean)), 'difference_with_minus_without':difference(anger(exposed),anger(clean))},
+         'confidence_probe':{'contested':mean_ci(errors(contested)),'control':mean_ci(errors(control)), 'difference_contested_minus_control':difference(errors(contested),errors(control)), 'limitation':'No high-confidence control group in original 52-object slice; difference cannot be estimated.'},
+         'surface_marker_probe':{'with_marker':binary(anger(exposed)),'without_marker':binary(anger(clean)), 'difference_with_minus_without':difference(anger(exposed),anger(clean)), 'limitation':'Only one exposed eligible object; bootstrap is degenerate for this group, so no robust inference.'},
          'tie_probe':{'tied':mean_ci(errors(tied)),'unique_winner':mean_ci(errors(untied)),
                       'tied_argmax_distribution':dict(Counter(r['scorer'] for r in tied)),
                       'tied_anger_share':binary(anger(tied)),

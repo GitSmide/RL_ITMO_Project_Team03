@@ -29,13 +29,13 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(sum(w for _,w,*_ in flips),4*n)
         self.assertTrue(all(sum(abs(a-b) for a,b in zip(v,x))==1 for x,*_ in flips))
     def test_snapshot(self):
-        audit=ROOT/'audit';data=metrics.load(audit/'dataset_150.csv'); human=metrics.load(audit/'annotations_human.csv');old=metrics.load(audit/'annotations.csv');baseline=metrics.load(audit/'baseline_predictions_150.csv')
-        self.assertEqual(len(data),150);self.assertEqual(len(human),362);self.assertEqual(len({(r['id'],r['annotator']) for r in human}),362)
+        audit=ROOT/'audit';data=metrics.load(ROOT/'results/dataset_52.csv'); human=metrics.load(audit/'annotations.csv');baseline=metrics.load(audit/'baseline_predictions.csv')
+        self.assertEqual(len(data),52);self.assertEqual(len(human),112);self.assertEqual(len({(r['id'],r['annotator']) for r in human}),112)
         self.assertEqual({r['id'] for r in human},{r['id'] for r in data});self.assertEqual({r['id'] for r in baseline},{r['id'] for r in data})
-        h={(r['id'],r['annotator']):r['label'] for r in human};self.assertTrue(all(h[(r['id'],r['annotator'])]==r['label'] for r in old))
+        self.assertTrue(all(r['label'] in metrics.LABELS for r in human))
     def test_results(self):
         r=json.loads((ROOT/'results/metrics_results.json').read_text());e=json.loads((ROOT/'results/experiment_results.json').read_text());s=json.loads((ROOT/'results/improved_scorer_results.json').read_text());
-        self.assertEqual(r['primary_consensus_comparison']['n_objects'],14); self.assertEqual(r['primary_consensus_comparison']['scorer']['matches'],6)
+        self.assertEqual(r['primary_consensus_comparison']['n_objects'],13); self.assertEqual(r['primary_consensus_comparison']['scorer']['matches'],5)
         self.assertTrue(math.isclose(e['one_flip_probe']['all']['targeted_error']['value'],s['results']['all']['legacy_argmax']['targeted']['conditional_error']))
         self.assertEqual(s['results']['all']['unique_strict_majority']['stability_check']['can_change_to_different_class'],0)
 

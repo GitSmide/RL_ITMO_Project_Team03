@@ -6,6 +6,6 @@ test_snapshot (test_audit.AuditTests.test_snapshot) ... ok
 test_threshold (test_audit.AuditTests.test_threshold) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.029s
+Ran 6 tests in 0.028s
 
 OK

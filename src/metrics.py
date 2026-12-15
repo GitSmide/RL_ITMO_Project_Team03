@@ -1,7 +1,7 @@
 """Human-only agreement and scorer audit for Team K03.
 
-Usage: python metrics.py --dataset dataset_150.csv --annotations annotations_human.csv \
-    --baseline baseline_predictions_150.csv --out results
+Usage: python metrics.py --dataset dataset_52.csv --annotations annotations.csv \
+    --baseline baseline_predictions.csv --out results
 """
 import argparse
 import csv
@@ -106,7 +106,7 @@ def run(dataset, annotations, baseline, out):
     data=load(dataset); human=load(annotations); base=load(baseline)
     ids={r['id'] for r in data}
     b={r['id']:r['verdict'] for r in base}
-    assert len(data)==len(ids)==150 and len(base)==len(b)==150 and set(b)==ids
+    assert len(data)==len(ids)==52 and len(base)==len(b)==52 and set(b)==ids
     assert all(r['verdict'] in LABELS for r in data+base)
     grouped=defaultdict(list); seen=set()
     for r in human:
@@ -142,7 +142,7 @@ def run(dataset, annotations, baseline, out):
              'primary_consensus_comparison':compare(full_cons),
              'secondary_consensus_comparison':compare(all_cons),
              'individual_human_vote_comparison':human_vote_comparison(rows),
-             'individual_human_vote_by_group':{group:human_vote_comparison([r for r in rows if g(r)==group]) for group in ('contested','control')}}
+             'individual_human_vote_by_group':{group:human_vote_comparison([r for r in rows if g(r)==group]) for group in ('contested','control') if any(g(r)==group for r in rows)}}
     out.mkdir(parents=True,exist_ok=True)
     (out/'metrics_results.json').write_text(json.dumps(results,indent=2,ensure_ascii=False,allow_nan=False)+'\n',encoding='utf-8')
     fields=['id','group','n_human','max_human_votes','human_consensus','scorer','baseline','majority_share','is_tie','scorer_match_consensus','baseline_match_consensus','scorer_human_vote_agreement','baseline_human_vote_agreement',*['human_'+l for l in LABELS]]
